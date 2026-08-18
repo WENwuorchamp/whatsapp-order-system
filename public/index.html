@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Order System</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#">
+      <span class="brand-badge">🛍️</span>
+      <span class="brand-name" data-storename>WhatsApp Order System</span>
+    </a>
+    <div class="header-right">
+      <span class="open-pill"><span class="dot"></span>Taking orders</span>
+      <button id="cartBtn" class="cart-btn">🧺 Cart <span id="cartCount" class="cart-count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-group">
+      <span>🟢 Open today 11:00 – 22:00</span>
+      <span>💬 Checkout sends your order to WhatsApp</span>
+      <span>🛵 Delivery all over town</span>
+      <span>🍔 Fresh, made to order</span>
+      <span>⭐ 4.9 from 1,200+ happy orders</span>
+    </div>
+  </div>
+</div>
+
+<section class="intro wrap">
+  <div class="intro-copy">
+    <p class="eyebrow">WhatsApp order system</p>
+    <h1>GOOD FOOD,<br>ONE <span class="hl">MESSAGE</span> AWAY.</h1>
+    <p class="lede">Browse the menu, build your cart and check out straight to our WhatsApp. No accounts, no complicated forms — just tap and send.</p>
+    <ol class="steps">
+      <li><b>1</b> Pick your dishes</li>
+      <li><b>2</b> Review your cart</li>
+      <li><b>3</b> Send it on WhatsApp</li>
+    </ol>
+  </div>
+
+  <div class="chat-mock" aria-hidden="true">
+    <div class="chat-head">
+      <span class="chat-avatar">🛍️</span>
+      <span class="who"><b data-storename>Store</b><small>● online</small></span>
+    </div>
+    <div class="chat-body">
+      <div class="bubble out">
+        🛒 <b>NEW ORDER — WS-4F2A9C</b><br><br>
+        1. Classic Smash Burger × 2 = <b>$17.80</b><br>
+        2. Fresh Lemonade × 1 = <b>$3.00</b><br><br>
+        💰 <b>TOTAL: $20.80</b>
+        <span class="meta">12:47 ✓✓</span>
+      </div>
+      <div class="bubble in">Got it! Your order is confirmed 😃<span class="meta">12:48</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="menu-head">
+    <h2>The menu</h2>
+    <span id="productCount" class="dim"></span>
+  </div>
+  <div class="menu-controls">
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="🔎  Search the menu…" autocomplete="off">
+    </div>
+    <div class="chips" id="categoryChips"></div>
+  </div>
+
+  <div id="productGrid" class="grid"></div>
+  <div id="emptyState" class="empty-state" hidden>
+    <div class="big-emoji">🍽️</div>
+    <p>No dishes match your search. Try another word!</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-brand" data-storename>Store</div>
+      <p>Built on WhatsApp Order System — browse, add to cart,<br>and check out straight to WhatsApp.</p>
+    </div>
+    <div><h4>Hours</h4>Mon – Sun · 11:00 – 22:00</div>
+    <div><h4>Contact</h4>💬 Orders via WhatsApp<br><a href="/admin">Staff login →</a></div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div id="overlay" class="overlay"></div>
+<aside id="cartDrawer" class="drawer" aria-label="Your order">
+  <div class="drawer-head">
+    <h3>Your order 🧺</h3>
+    <button id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="drawer-scroll">
+    <section id="cartView">
+      <div id="cartEmpty" class="cart-empty" hidden>
+        <div class="big-emoji">🛒</div>
+        <p>Your cart is empty.<br>Add something tasty from the menu!</p>
+      </div>
+      <div id="cartItems"></div>
+    </section>
+
+    <section id="successView" class="success" hidden>
+      <div class="check">✓</div>
+      <h3>Order saved!</h3>
+      <p class="dim">Reference</p>
+      <div class="ref-code" id="refCode">WS-000000</div>
+      <p class="success-note">One last step: tap below to send the order details to our WhatsApp — it opens with everything pre-filled, just hit send. Total: <b id="successTotal"></b></p>
+      <a id="waSendBtn" class="btn wa" target="_blank" rel="noopener" href="#">💬 Send on WhatsApp</a>
+      <button id="doneBtn" class="btn ghost">Keep browsing</button>
+          <section id="paymentView" class="payment-waiting" hidden>
+      <div class="mpesa-icon">📱</div>
+      <h3>Check your phone</h3>
+      <p class="dim">We've sent an M-Pesa payment request to your phone.</p>
+      <p class="mpesa-instructions">Enter your M-Pesa PIN to complete the payment of <b id="paymentAmount"></b></p>
+      <div class="spinner"></div>
+      <p class="dim" id="paymentStatusText">Waiting for payment...</p>
+      <button id="cancelPayment" class="btn ghost">Cancel</button>
+    </section>
+  </div>
+    </section> 
+       <section id="checkoutView" hidden>
+      <button id="backToCart" class="link-btn">← Back to cart</button>
+      <form id="orderForm" class="checkout">
+        <label>Your name *<input id="fName" required maxlength="80" placeholder="Jane Doe"></label>
+        <label>Phone / WhatsApp *<input id="fPhone" required maxlength="30" placeholder="+254 712 345 678"></label>
+        <label>Delivery address<input id="fAddress" maxlength="160" placeholder="Street, number, area…"></label>
+        <label>Notes<textarea id="fNotes" rows="2" maxlength="500" placeholder="No onions, extra sauce…"></textarea></label>
+
+        <div class="payment-section">
+          <p class="payment-label">Payment method</p>
+          <label class="pay-option">
+            <input type="radio" name="payMethod" value="whatsapp" checked>
+            <span>💬 Confirm on WhatsApp (pay on delivery)</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payMethod" value="mpesa">
+            <span>📱 Pay now with M-Pesa</span>
+          </label>
+          <div id="mpesaField" class="mpesa-field" hidden>
+            <label>M-Pesa phone number<input id="fMpesaPhone" maxlength="15" placeholder="0712 345 678"></label>
+            <p class="mpesa-hint">You'll receive a prompt on your phone to enter your M-Pesa PIN.</p>
+          </div>
+        </div>
+
+        <button id="submitOrder" type="submit" class="btn primary">Place order →</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="drawerFoot" class="drawer-foot">
+    <div class="total-row"><span>Subtotal</span><span class="amt" id="cartTotal">$0.00</span></div>
+    <button id="checkoutBtn" class="btn primary" disabled>Checkout →</button>
+    <p class="foot-hint">Payment &amp; delivery details are confirmed with the store over WhatsApp.</p>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

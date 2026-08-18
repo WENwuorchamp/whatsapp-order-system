@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — WhatsApp Order System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="admin-top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">🛍️</span>
+      <span class="brand-name" data-storename>WhatsApp Order System</span>
+    </a>
+    <div class="header-right">
+      <a class="btn ghost tiny" style="color:var(--deep)" href="/">← Storefront</a>
+      <button id="logoutBtn" class="btn tiny danger" hidden>Log out</button>
+    </div>
+  </div>
+</header>
+
+<section id="loginView" class="login-wrap" hidden>
+  <form id="adminLoginForm" class="login-card">
+    <h2>🔐 Staff login</h2>
+    <label>Username<input id="aUser" required autocomplete="username"></label>
+    <label>Password<input id="aPass" type="password" required autocomplete="current-password"></label>
+    <p id="loginError" class="login-error"></p>
+    <button class="btn primary" type="submit">Enter dashboard</button>
+  </form>
+</section>
+
+<main id="adminApp" class="wrap" hidden style="padding-bottom:3rem">
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="products">📦 Products</button>
+    <button class="tab-btn" data-tab="orders">🧾 Orders</button>
+  </div>
+
+  <section id="tabProducts" class="panel">
+    <div class="panel-head">
+      <h3>Products</h3>
+      <button id="newProductBtn" class="btn primary small-cta">+ New product</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="admin">
+        <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tabOrders" class="panel" hidden>
+    <div class="panel-head"><h3>Orders</h3><span class="dim" id="ordersCount"></span></div>
+    <div id="ordersList"></div>
+  </section>
+</main>
+
+<!-- product form modal -->
+<div class="modal-backdrop" id="productModal" hidden>
+  <form class="modal" id="productForm">
+    <h3 id="modalTitle">New product</h3>
+    <input type="hidden" id="pId">
+    <label>Name *<input id="pName" required maxlength="80"></label>
+    <div class="row2">
+      <label>Price *<input id="pPrice" type="number" step="0.01" min="0" required></label>
+      <label>Emoji<input id="pEmoji" maxlength="4" placeholder="🍔"></label>
+    </div>
+    <label>Category<input id="pCategory" maxlength="40" placeholder="Burgers"></label>
+    <label>Image URL<input id="pImage" placeholder="https://…"></label>
+    <label>Description<textarea id="pDesc" rows="2" maxlength="240"></textarea></label>
+    <label class="check"><input type="checkbox" id="pStock" checked> Available for ordering</label>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="cancelProduct">Cancel</button>
+      <button type="submit" class="btn primary">Save product</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>
